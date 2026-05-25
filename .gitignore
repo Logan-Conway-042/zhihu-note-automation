@@ -1,0 +1,7 @@
+node_modules
+playwright/.auth
+playwright/.profile
+playwright-report
+test-results
+backup
+.claude

@@ -1,0 +1,19 @@
+{
+  "name": "zhihu-note-automation",
+  "version": "1.0.0",
+  "description": "将 Obsidian 脚注自动注入为知乎原生注释",
+  "scripts": {
+    "auth": "node scripts/auth.mjs",
+    "notes": "playwright test src/tests/zhihu-note.spec.ts --project=chromium --headed --grep \"将 Obsidian\"",
+    "format": "playwright test src/tests/zhihu-format.spec.ts --project=chromium --headed",
+    "dry": "playwright test src/tests/zhihu-note.spec.ts --project=chromium --grep \"dry-run\" --reporter=list",
+    "debug": "playwright test --project=chromium --headed --trace on",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen https://zhuanlan.zhihu.com/write"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^25.9.1",
+    "typescript": "^5.5.0"
+  }
+}
