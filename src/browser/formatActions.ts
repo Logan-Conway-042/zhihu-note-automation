@@ -262,7 +262,13 @@ export async function applyAllFormatsInPlace(
     try {
       let ok: boolean;
       if (ft.type === 'H1' || ft.type === 'H2' || ft.type === 'H3') {
-        ok = await applyHeadingInPlace(page, ft);
+        // 知乎没有 H3，降级为粗体
+        const effectiveType = ft.type === 'H3' ? 'B' : ft.type;
+        if (effectiveType === 'B') {
+          ok = await applyInlineInPlace(page, ft.innerText, '**');
+        } else {
+          ok = await applyHeadingInPlace(page, ft);
+        }
       } else if (ft.type === 'BI') {
         ok = await applyInlineInPlace(page, ft.innerText, '***');
         if (ok) {

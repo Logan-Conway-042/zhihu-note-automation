@@ -52,9 +52,16 @@ export function parseFormats(body: string): FormatParseResult {
   const tokens: FormatToken[] = [];
 
   // ---- 1. 标题行 ----
-  // 匹配行首的 #、##、###，提取标题文本
+  // 知乎编辑器只支持 H1 和 H2（标题按钮在 H1→H2→正文 间循环），
+  // H3 降级为粗体（**text**）。
   text = text.replace(/^#{1,3} (.+)$/gm, (match, titleText: string) => {
     const level = match.match(/^(#{1,3})/)![1].length;
+    if (level === 3) {
+      // H3 → 降级为粗体
+      const token = makeToken('B', titleText.trim());
+      tokens.push({ type: 'B', token, innerText: titleText.trim() });
+      return token;
+    }
     const type = `H${level}` as FormatType;
     const token = makeToken(type, titleText.trim());
     tokens.push({ type, token, innerText: titleText.trim() });
